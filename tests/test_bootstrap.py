@@ -1,7 +1,7 @@
 from typingtailor.ui.tui.app import bootstrap_message
 
 
-def test_bootstrap_message_mentions_placeholder_screen() -> None:
+def test_bootstrap_message_mentions_interactive_tui() -> None:
     message = bootstrap_message()
     assert "TypingTailor" in message
-    assert "placeholder" in message.lower()
+    assert "interactive" in message.lower()

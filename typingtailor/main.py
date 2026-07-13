@@ -1,11 +1,15 @@
 """CLI entrypoint for TypingTailor."""
 
-from typingtailor.ui.tui.app import bootstrap_message
+from pathlib import Path
+
+from typingtailor.ui.tui.app import TypingTailorTextualApp
 
 
 def main() -> int:
-    """Run TypingTailor with a placeholder Phase 0 screen."""
-    print(bootstrap_message())
+    """Run the interactive Textual TypingTailor application."""
+    Path("data").mkdir(exist_ok=True)
+    app = TypingTailorTextualApp()
+    app.run()
     return 0
 
 
