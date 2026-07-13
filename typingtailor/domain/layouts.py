@@ -11,3 +11,4 @@ class LayoutProfile:
 
     layout_id: str
     display_name: str
+    keys: tuple[str, ...] = ()
