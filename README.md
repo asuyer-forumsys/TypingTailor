@@ -2,7 +2,6 @@
 
 **TypingTailor** is a TUI typing practice application written in Python. 
 
-
 Features:
 - Typing practice modes (all modes provide a list of words for the user to type): 
     - Type as fast as you can for 15/30/60 seconds
@@ -14,5 +13,25 @@ Features:
   defined layout
 - Learning mode where one letter is introduced at a time
 
+## Development
 
+### Setup
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install -e ".[dev]"
+```
+
+### Run
+```bash
+python -m typingtailor.main
+```
+
+### Test and Quality Checks
+```bash
+pytest
+ruff check .
+mypy typingtailor
+```
 
