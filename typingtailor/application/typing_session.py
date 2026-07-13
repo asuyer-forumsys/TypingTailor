@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from rich.text import Text
+
 
 @dataclass(frozen=True)
 class TypingSnapshot:
@@ -52,10 +54,9 @@ class TypingSessionController:
             completed=completed,
         )
 
-    def render_with_cursor(self, snapshot: TypingSnapshot) -> str:
-        """Render target stream with cursor marker at current progression point."""
-        text = snapshot.target_text
-        index = snapshot.cursor_index
-        if snapshot.completed:
-            return f"{text}[END]"
-        return f"{text[:index]}[{text[index]}]{text[index + 1:]}"
+    def render_stream(self, snapshot: TypingSnapshot) -> Text:
+        """Render full stream with typed section grayed out and remaining text normal."""
+        text = Text(snapshot.target_text)
+        if snapshot.cursor_index > 0:
+            text.stylize("grey50", 0, snapshot.cursor_index)
+        return text

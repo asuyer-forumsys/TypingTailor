@@ -15,6 +15,6 @@ def test_textual_app_updates_progress_on_keypresses() -> None:
         async with app.run_test() as pilot:
             await pilot.press("o", "n", "e", "space")
             assert "Progress: 4/7" in app.last_metrics
-            assert "one [t]wo" in app.last_stream
+            assert app.last_stream == "one two"
 
     asyncio.run(scenario())

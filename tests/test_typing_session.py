@@ -21,19 +21,21 @@ def test_typing_accuracy_and_error_counts_are_computed() -> None:
     assert round(snapshot.accuracy_percent, 2) == 80.0
 
 
-def test_render_with_cursor_marks_current_character() -> None:
+def test_render_stream_keeps_current_character_visible() -> None:
     controller = TypingSessionController(words=("one", "two"))
     snapshot = controller.evaluate("on")
 
-    rendered = controller.render_with_cursor(snapshot)
+    rendered = controller.render_stream(snapshot)
 
-    assert rendered == "on[e] two"
+    assert rendered.plain == "one two"
 
 
-def test_render_with_cursor_marks_end_when_completed() -> None:
+def test_render_stream_grays_out_typed_prefix() -> None:
     controller = TypingSessionController(words=("one",))
-    snapshot = controller.evaluate("one")
+    snapshot = controller.evaluate("on")
 
-    rendered = controller.render_with_cursor(snapshot)
+    rendered = controller.render_stream(snapshot)
 
-    assert rendered == "one[END]"
+    assert rendered.spans[0].start == 0
+    assert rendered.spans[0].end == 2
+    assert "grey50" in str(rendered.spans[0].style)

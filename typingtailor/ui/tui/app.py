@@ -64,13 +64,13 @@ class TypingTailorTextualApp(App[None]):
         self._render_snapshot(snapshot)
 
     def _render_snapshot(self, snapshot: TypingSnapshot) -> None:
-        stream = self._controller.render_with_cursor(snapshot)
+        stream = self._controller.render_stream(snapshot)
         metrics = (
             f"Progress: {snapshot.cursor_index}/{len(snapshot.target_text)}  "
             f"Accuracy: {snapshot.accuracy_percent:.1f}%  "
             f"Errors: {snapshot.incorrect_count}"
         )
-        self.last_stream = stream
+        self.last_stream = stream.plain
         self.last_metrics = metrics
 
         self.query_one("#stream", Static).update(stream)
