@@ -33,3 +33,6 @@ jobs:
 
       - name: Responsiveness benchmark SLO gate
         run: python scripts/benchmark_responsiveness.py --samples 200 --output benchmark-results/responsiveness.json
+
+      - name: Flaky quarantine governance check
+        run: python scripts/check_flaky_quarantine.py
