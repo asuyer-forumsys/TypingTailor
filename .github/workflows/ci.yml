@@ -30,3 +30,6 @@ jobs:
 
       - name: Pytest
         run: pytest
+
+      - name: Responsiveness benchmark SLO gate
+        run: python scripts/benchmark_responsiveness.py --samples 200 --output benchmark-results/responsiveness.json
