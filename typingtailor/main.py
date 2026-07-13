@@ -2,13 +2,15 @@
 
 from pathlib import Path
 
-from typingtailor.ui.tui.app import ConsoleIO, TypingTailorApp
+from typingtailor.ui.tui.app import TypingTailorTextualApp
 
 
 def main() -> int:
-    """Run the interactive TypingTailor application."""
-    app = TypingTailorApp(io=ConsoleIO(), history_path=Path("data/run-history.jsonl"))
-    return app.run()
+    """Run the interactive Textual TypingTailor application."""
+    Path("data").mkdir(exist_ok=True)
+    app = TypingTailorTextualApp()
+    app.run()
+    return 0
 
 
 if __name__ == "__main__":

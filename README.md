@@ -28,10 +28,11 @@ pip install -e ".[dev]"
 python -m typingtailor.main
 ```
 
+The app launches in full-screen Textual mode. Use the keyboard to interact, and press `Esc` or `Ctrl+C` to quit.
+
 ### Test and Quality Checks
 ```bash
 pytest
 ruff check .
 mypy typingtailor
 ```
-
