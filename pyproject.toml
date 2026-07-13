@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "typingtailor"
+version = "0.1.0"
+description = "TypingTailor - a Python TUI typing trainer"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "TypingTailor Contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+]
+
+[project.scripts]
+typingtailor = "typingtailor.main:main"
+
+[tool.setuptools]
+packages = ["typingtailor"]
+
+[tool.setuptools.package-data]
+typingtailor = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+packages = ["typingtailor"]
